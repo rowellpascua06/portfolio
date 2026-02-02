@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f7cde3;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .card {
+        background: white;
+        width: 420px;
+        padding: 35px 40px;
+        border-radius: 20px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .emoji {
+        font-size: 80px;
+    }
+
+    h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 15px;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        margin: 10px;
+        transition: 0.2s ease;
+    }
+
+    #yesBtn {
+        background: #ff4f9a;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ddd;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .note {
+        margin-top: 45px;
+        font-size: 12px;
+        color: #777;
+    }
+
+    /* Hidden success message */
+    #successScreen {
+        display: none;
+        text-align: center;
+    }
+
+    #successScreen h2 {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    #successGif {
+        width: 250px;
+        margin-top: 15px;
+        border-radius: 12px;
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+
+    <div id="questionScreen">
+        <div class="emoji">🐻‍❄️💕</div>
+
+        <h1>hi bebi, will you be my valentine?</h1>
+
+        <button id="yesBtn" class="btn">Yes</button>
+        <button id="noBtn" class="btn">No</button>
+        <p class="note">"No" seems a bit shy 😈</p>
+    </div>
+
+    <div id="successScreen">
+        <div class="emoji">🐻‍❄️💕</div>
+
+        <h1>hi bebi, will you be my valentine?</h1>
+
+        <h2>YAY! 🎉</h2>
+
+        <!-- Replace this GIF URL if you want -->
+        <img id="successGif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDQ1bWZmOTk0aDd2cjl1cmR4Z2RodXdjYnZzM3hta2s2cDYydWY4NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/axu6dFuca4HKM/giphy.gif" alt="celebration gif">
+
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const card = document.getElementById("mainCard");
+const questionScreen = document.getElementById("questionScreen");
+const successScreen = document.getElementById("successScreen");
+
+// "No" button running away
+document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const dangerZone = 90;
+
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    const btnX = rect.left + rect.width / 2;
+    const btnY = rect.top + rect.height / 2;
+
+    const dist = Math.hypot(mouseX - btnX, mouseY - btnY);
+
+    if (dist < dangerZone) {
+        let newX = Math.random() * (card.clientWidth - 120);
+        let newY = Math.random() * (card.clientHeight - 80);
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+    }
+});
+
+// When she clicks YES
+yesBtn.onclick = () => {
+    questionScreen.style.display = "none";
+    successScreen.style.display = "block";
+};
+</script>
+
+</body>
+</html>
